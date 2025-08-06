@@ -12,9 +12,10 @@ import { faqs } from "@/data/content"
 
 const FAQ = () => {
   return (
-    <section id="faq" className="py-24 relative overflow-hidden">
+    <section id="faq" className="py-24 relative overflow-hidden bg-gradient-to-br from-black via-purple-900/20 to-black">
       {/* Background Effects */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-secondary/5 to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,rgba(120,119,198,0.1)_0%,transparent_50%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(255,119,198,0.1)_0%,transparent_50%)]" />
       
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -30,19 +31,21 @@ const FAQ = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-surface border border-secondary/20 mb-6"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-surface border border-purple-500/20 mb-6"
           >
-            <HelpCircle className="w-4 h-4 text-secondary" />
-            <span className="text-sm font-medium">FAQ</span>
+            <HelpCircle className="w-4 h-4 text-purple-400" />
+            <span className="text-sm font-medium text-white">FAQ</span>
           </motion.div>
 
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-6">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-6 text-white">
             Frequently asked
             <br />
-            <span className="gradient-text">questions</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400">
+              questions
+            </span>
           </h2>
           
-          <p className="text-lg text-muted-foreground leading-relaxed">
+          <p className="text-lg text-gray-300 max-w-3xl mx-auto leading-relaxed">
             Got questions? We've got answers. If you can't find what you're looking for, 
             feel free to reach out to our support team.
           </p>
@@ -61,9 +64,6 @@ const FAQ = () => {
                 key={index}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: index * 0.1 }}
-                viewport={{ once: true }}
-              >
                 <AccordionItem 
                   value={`item-${index}`}
                   className="glass-surface border border-white/10 rounded-xl px-6 hover:border-primary/20 transition-all duration-300"

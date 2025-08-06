@@ -1,18 +1,22 @@
 import Navbar from "@/components/Navbar"
-import Hero from "@/components/Hero"
+import HeroFuturisticUltraClean from "@/components/HeroFuturisticUltraClean"
 import Features from "@/components/Features"
 import Pricing from "@/components/Pricing"
 import Testimonials from "@/components/Testimonials"
-import FAQ from "@/components/FAQ"
-import ContactForm from "@/components/ContactForm"
+import FAQ from "@/components/FAQ-dark"
+import ContactForm from "@/components/ContactForm-dark"
 import Footer from "@/components/Footer"
-
+import HeroFuturistic3D from "@/components/HeroFuturistic3D"
+import HeroFuturisticMinimal from "@/components/HeroFuturisticMinimal"
+import HeroOptimized from "@/components/HeroOptimized"
+import HeroSection from "@/components/HeroSection"
 const Index = () => {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen relative">
+      {/* UI Layer */}
       <Navbar />
-      <main>
-        <Hero />
+      <main className="relative z-10">
+        <HeroSection/>
         <Features />
         <Pricing />
         <Testimonials />

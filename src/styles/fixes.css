@@ -1,0 +1,65 @@
+/* Fix white screen during scrolling and cursor visibility issues */
+
+/* Prevent white flash during scroll - add to existing styles */
+html,
+body {
+  overscroll-behavior: none !important;
+  -webkit-overflow-scrolling: touch !important;
+  background-color: hsl(var(--background)) !important;
+  cursor: auto !important;
+}
+
+/* Ensure cursor is always visible */
+* {
+  cursor: auto !important;
+}
+
+/* Prevent any elements from hiding the cursor */
+.cursor-none,
+[style*="cursor: none"],
+[style*="cursor:none"] {
+  cursor: auto !important;
+}
+
+/* Fix for 3D scenes to prevent white background */
+canvas,
+.webgl-container,
+.three-canvas {
+  background-color: transparent !important;
+}
+
+/* Ensure all containers have proper background */
+#root,
+.app-container,
+.main-container {
+  background-color: hsl(var(--background)) !important;
+  min-height: 100vh;
+  cursor: auto !important;
+}
+
+/* Fix for mobile devices */
+@media (max-width: 768px) {
+  html,
+  body {
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Additional fixes for scrolling */
+.no-scroll-flash {
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cursor-visible {
+  cursor: auto !important;
+}
+
+.cursor-pointer {
+  cursor: pointer !important;
+}
+
+.cursor-default {
+  cursor: default !important;
+}

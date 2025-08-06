@@ -8,25 +8,25 @@
 
 @layer base {
   :root {
-    /* Background System */
-    --background: 240 10% 3.9%;
-    --background-alt: 240 8% 6%;
-    --surface: 240 10% 8%;
-    --surface-glass: 240 10% 12%;
-    --foreground: 0 0% 98%;
+    /* Cyber Futuristic Background System */
+    --background: 240 50% 2%;      /* Deep Navy #05010D */
+    --background-alt: 240 40% 4%;
+    --surface: 240 30% 6%;
+    --surface-glass: 240 25% 8%;
+    --foreground: 200 20% 98%;     /* Accent White #F9FAFB */
 
-    /* Brand Colors */
-    --primary: 258 90% 66%;        /* Electric Purple */
+    /* Cyber Brand Colors */
+    --primary: 267 91% 56%;        /* Holographic Purple #8E2DE2 */
     --primary-foreground: 0 0% 98%;
-    --primary-glow: 266 83% 75%;   /* Lighter Purple */
+    --primary-glow: 267 91% 70%;   /* Lighter Purple */
     
-    --secondary: 218 100% 66%;     /* Electric Blue */
+    --secondary: 185 100% 50%;     /* Neon Blue #00F5FF */
     --secondary-foreground: 0 0% 98%;
-    --secondary-glow: 210 100% 75%;
+    --secondary-glow: 185 100% 70%;
     
-    --accent: 142 76% 56%;         /* Neon Green */
+    --accent: 320 100% 50%;        /* Gradient Pink #FF00E5 */
     --accent-foreground: 240 10% 3.9%;
-    --accent-glow: 142 69% 65%;
+    --accent-glow: 320 100% 70%;
 
     /* Neutral System */
     --muted: 240 4% 16%;
@@ -46,11 +46,12 @@
     --glass-border: rgba(255, 255, 255, 0.1);
     --backdrop-blur: blur(20px);
 
-    /* Gradients */
+    /* Cyber Gradients */
     --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(var(--secondary)) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(var(--primary)) 100%);
     --gradient-surface: linear-gradient(135deg, hsl(var(--surface)) 0%, hsl(var(--surface-glass)) 100%);
-    --gradient-text: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    --gradient-text: linear-gradient(135deg, hsl(var(--secondary)) 0%, hsl(var(--accent)) 50%, hsl(var(--primary)) 100%);
+    --gradient-holographic: linear-gradient(45deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 25%, hsl(var(--accent)) 50%, hsl(var(--primary)) 75%, hsl(var(--secondary)) 100%);
     
     /* Shadows */
     --shadow-sm: 0 2px 8px -1px rgba(0, 0, 0, 0.1);
@@ -169,18 +170,37 @@
     animation: hologram 3s ease-in-out infinite;
   }
 
-  /* Neon Glow Effects */
+  /* Enhanced Neon Glow Effects */
   .neon-border {
     border: 2px solid transparent;
     background: linear-gradient(var(--surface), var(--surface)) padding-box,
-                linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent))) border-box;
-    box-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+                var(--gradient-holographic) border-box;
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.6),
+                0 0 60px hsl(var(--secondary) / 0.4),
+                inset 0 0 20px hsl(var(--primary) / 0.1);
   }
 
   .neon-text {
-    text-shadow: 0 0 10px hsl(var(--primary) / 0.8),
-                 0 0 20px hsl(var(--primary) / 0.6),
-                 0 0 30px hsl(var(--primary) / 0.4);
+    text-shadow: 0 0 10px hsl(var(--secondary) / 1),
+                 0 0 20px hsl(var(--primary) / 0.8),
+                 0 0 40px hsl(var(--accent) / 0.6),
+                 0 0 60px hsl(var(--primary) / 0.4);
+    animation: neon-pulse 2s ease-in-out infinite alternate;
+  }
+
+  .cyber-glow {
+    box-shadow: 0 0 20px hsl(var(--secondary) / 0.5),
+                0 0 40px hsl(var(--primary) / 0.3),
+                0 0 60px hsl(var(--accent) / 0.2);
+  }
+
+  .holographic-text {
+    background: var(--gradient-holographic);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% 200%;
+    animation: holographic-shift 3s ease-in-out infinite;
   }
 
   /* Gradient text utility */
@@ -276,6 +296,22 @@
 @keyframes hologram {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
+}
+
+@keyframes holographic-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes cyber-pulse {
+  0%, 100% { 
+    box-shadow: 0 0 20px hsl(var(--secondary) / 0.5),
+                0 0 40px hsl(var(--primary) / 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 30px hsl(var(--secondary) / 0.8),
+                0 0 60px hsl(var(--primary) / 0.5);
+  }
 }
 
 @keyframes particle {
